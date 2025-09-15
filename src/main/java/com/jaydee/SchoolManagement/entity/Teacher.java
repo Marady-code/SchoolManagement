@@ -59,7 +59,7 @@ public class Teacher {
 	@ManyToMany
 	private List<Subject> subjects;
 	
-	@OneToMany
+	@OneToMany(mappedBy = "teacher")
 	private List<TimeTable> timeTables;
  	
 	private LocalDateTime createAt = LocalDateTime.now();

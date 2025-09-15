@@ -12,10 +12,15 @@ import lombok.Data;
 public class TimeTableResponseDTO {
 
 	//private Long scheduleId;
+	private String semester;
 	
 	private DayOfWeek dayOfWeek;
 	
+	private String className;
+	
 	private String subjectName;
+	
+	private String teacherName;
 	
 	@JsonFormat(pattern = "HH:mm")
 	private LocalTime startTime;
@@ -25,7 +30,5 @@ public class TimeTableResponseDTO {
 	
 	private String room;
 	
-	private String teacherName;
-	
-	private String className;
+
 }

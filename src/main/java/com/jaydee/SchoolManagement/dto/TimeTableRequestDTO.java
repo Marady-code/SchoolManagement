@@ -12,6 +12,10 @@ public class TimeTableRequestDTO {
 
 	private DayOfWeek dayOfWeek;
 	
+	private Long teacherId;
+	
+	private Long classId;
+	
 	private Long subjectId;
 	
 	@JsonFormat(pattern = "HH:mm")
@@ -20,9 +24,9 @@ public class TimeTableRequestDTO {
 	@JsonFormat(pattern = "HH:mm")
 	private LocalTime endTime;
 	
-	private String room;
+	//private String room;
 	
-	private Long teacherId;
+	private String semester;
 	
-	private Long classId;
+
 }

@@ -14,10 +14,10 @@ import com.jaydee.SchoolManagement.entity.TimeTable;
 
 @Repository
 public interface TimeTableRepository extends JpaRepository<TimeTable, Long>, JpaSpecificationExecutor<TimeTable> {
-
-	List<TimeTable> findByClassEntity_ClassId(Long classId);
-    List<TimeTable> findByTeacher_TeacherId(Long teacherId);
     
+	List<TimeTable> findByTeacherTeacherId(Long teacherId);
+	List<TimeTable> findByClassEntityClassId(Long classId);
+	
     // Fixed method names and parameter order
     @Query("SELECT CASE WHEN COUNT(t) > 0 THEN true ELSE false END " +
            "FROM TimeTable t WHERE t.classEntity.classId = :classId " +
@@ -36,4 +36,6 @@ public interface TimeTableRepository extends JpaRepository<TimeTable, Long>, Jpa
                                  @Param("dayOfWeek") DayOfWeek dayOfWeek,
                                  @Param("startTime") LocalTime startTime,
                                  @Param("endTime") LocalTime endTime);
+    
+ 
 }

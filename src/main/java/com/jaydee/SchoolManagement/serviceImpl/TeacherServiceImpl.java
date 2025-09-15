@@ -46,14 +46,6 @@ public class TeacherServiceImpl implements TeacherService {
 		return teacherMapper.toResponseDTO(teacher);
 	}
 
-//	@Override
-//	public List<TeacherResponseDTO> getAll() {
-//		return teacherRepository.findAll()
-//				.stream()
-//				.map(teacherMapper::toResponseDTO)
-//				.collect(Collectors.toList());
-//	}
-
 	@Override
 	public PageResponse<TeacherResponseDTO> getAllTeachers(Pageable pageable) {
 		Page<Teacher> page = teacherRepository.findAll(pageable);
@@ -152,20 +144,6 @@ public class TeacherServiceImpl implements TeacherService {
 		return findTeachersByFilter(filter);
 	}
 
-//	@Override
-//	public List<TeacherResponseDTO> findTeachersByStudent(String studentName) {
-//		TeacherFilter filter = new TeacherFilter();
-//		filter.setStudentName(studentName);
-//		return findTeachersByFilter(filter);
-//	}
-//
-//	@Override
-//	public List<TeacherResponseDTO> findActiveTeachers() {
-//		TeacherFilter filter = new TeacherFilter();
-//		filter.setIsActive(true);
-//		return findTeachersByFilter(filter);
-//	}
-
 	@Override
 	public List<TeacherResponseDTO> findTeachersByPlace(String place) {
 		TeacherFilter filter = new TeacherFilter();
@@ -179,5 +157,13 @@ public class TeacherServiceImpl implements TeacherService {
 		filter.setPhoneNumber(phoneNumber);
 		return findTeachersByFilter(filter);
 	}
+	
+	//
+//	@Override
+//	public List<TeacherResponseDTO> findActiveTeachers() {
+//		TeacherFilter filter = new TeacherFilter();
+//		filter.setIsActive(true);
+//		return findTeachersByFilter(filter);
+//	}
 
 }

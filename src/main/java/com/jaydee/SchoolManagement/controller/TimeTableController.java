@@ -89,7 +89,15 @@ public class TimeTableController {
         return ResponseEntity.ok(timeTableService.findSchedulesByTimeRange(start, end));
     }
 
-
+    @GetMapping("/teacher/{teacherId}")
+    public ResponseEntity<List<TimeTableResponseDTO>> byTeacher(@PathVariable Long teacherId){
+    	return ResponseEntity.ok(timeTableService.getTeacherSchedule(teacherId));
+    }
+    
+    @GetMapping("/student/{studentId}")
+    public ResponseEntity<List<TimeTableResponseDTO>> byStudent(@PathVariable Long studentId){
+    	return ResponseEntity.ok(timeTableService.getStudentSchedule(studentId));
+    }
 
     @GetMapping("/search/time-range-category")
     public ResponseEntity<List<TimeTableResponseDTO>> findSchedulesByTimeRangeCategory(@RequestParam String timeRange) {

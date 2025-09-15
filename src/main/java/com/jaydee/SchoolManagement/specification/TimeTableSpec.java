@@ -28,11 +28,6 @@ public class TimeTableSpec implements Specification<TimeTable> {
     public Predicate toPredicate(Root<TimeTable> timeTable, CriteriaQuery<?> query, CriteriaBuilder cb) {
         List<Predicate> predicates = new ArrayList<>();
         
-        // Schedule ID filter
-        if (timeTableFilter.getScheduleId() != null) {
-            predicates.add(cb.equal(timeTable.get("schedule_id"), timeTableFilter.getScheduleId()));
-        }
-        
         // Day of week filter
         if (timeTableFilter.getDayOfWeek() != null) {
             predicates.add(cb.equal(timeTable.get("dayOfWeek"), timeTableFilter.getDayOfWeek()));
@@ -89,22 +84,22 @@ public class TimeTableSpec implements Specification<TimeTable> {
         }
         
         // Active schedules filter (current time within schedule)
-        if (timeTableFilter.getIsActive() != null) {
-            LocalTime currentTime = LocalTime.now();
-            if (timeTableFilter.getIsActive()) {
-                // Active: current time is within the schedule time
-                predicates.add(cb.and(
-                    cb.lessThanOrEqualTo(timeTable.get("startTime"), currentTime),
-                    cb.greaterThan(timeTable.get("endTime"), currentTime)
-                ));
-            } else {
-                // Inactive: current time is outside the schedule time
-                predicates.add(cb.or(
-                    cb.greaterThan(timeTable.get("startTime"), currentTime),
-                    cb.lessThanOrEqualTo(timeTable.get("endTime"), currentTime)
-                ));
-            }
-        }
+//        if (timeTableFilter.getIsActive() != null) {
+//            LocalTime currentTime = LocalTime.now();
+//            if (timeTableFilter.getIsActive()) {
+//                // Active: current time is within the schedule time
+//                predicates.add(cb.and(
+//                    cb.lessThanOrEqualTo(timeTable.get("startTime"), currentTime),
+//                    cb.greaterThan(timeTable.get("endTime"), currentTime)
+//                ));
+//            } else {
+//                // Inactive: current time is outside the schedule time
+//                predicates.add(cb.or(
+//                    cb.greaterThan(timeTable.get("startTime"), currentTime),
+//                    cb.lessThanOrEqualTo(timeTable.get("endTime"), currentTime)
+//                ));
+//            }
+//        }
         
         // Time range filter (morning, afternoon, evening)
         if (timeTableFilter.getTimeRange() != null && !timeTableFilter.getTimeRange().trim().isEmpty()) {

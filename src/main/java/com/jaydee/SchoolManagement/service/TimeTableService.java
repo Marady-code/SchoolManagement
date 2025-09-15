@@ -16,6 +16,8 @@ public interface TimeTableService {
     TimeTableResponseDTO createSchedule(TimeTableRequestDTO request);
     TimeTableResponseDTO updateSchedule(Long scheduleId, TimeTableRequestDTO requestUpdateDTO);
     void deleteSchedule(Long scheduleId);
+    List<TimeTableResponseDTO> getTeacherSchedule(Long teacherId);
+    List<TimeTableResponseDTO> getStudentSchedule(Long studentId);
     
     // JPA Specification methods
     List<TimeTableResponseDTO> findSchedulesByFilter(TimeTableFilter filter);

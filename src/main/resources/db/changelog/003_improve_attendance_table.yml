@@ -1,0 +1,181 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003_improve_attendance_table
+      author: jaydee
+      changes:
+        # Add new columns to attendance table (nullable first)
+        - addColumn:
+            tableName: attendances
+            columns:
+              - column:
+                  name: timetable_id
+                  type: bigint
+              - column:
+                  name: marked_at
+                  type: timestamp
+              - column:
+                  name: created_at
+                  type: timestamp
+              - column:
+                  name: updated_at
+                  type: timestamp
+              - column:
+                  name: is_deleted
+                  type: boolean
+
+        # Add new columns to schedules table (nullable first)
+        - addColumn:
+            tableName: schedules
+            columns:
+              - column:
+                  name: room_number
+                  type: varchar(50)
+              - column:
+                  name: is_active
+                  type: boolean
+              - column:
+                  name: created_at
+                  type: timestamp
+              - column:
+                  name: updated_at
+                  type: timestamp
+              - column:
+                  name: is_deleted
+                  type: boolean
+
+        # Add foreign key constraints
+        - addForeignKeyConstraint:
+            baseTableName: attendances
+            baseColumnNames: timetable_id
+            constraintName: fk_attendance_timetable
+            referencedTableName: schedules
+            referencedColumnNames: schedule_id
+            onDelete: RESTRICT
+            onUpdate: RESTRICT
+
+        # Add unique constraint for attendance
+        - addUniqueConstraint:
+            tableName: attendances
+            columnNames: student_id, timetable_id, attendance_date
+            constraintName: uk_student_timetable_date
+
+        # Update existing data (if any) to set default values
+        - update:
+            tableName: attendances
+            columns:
+              - column:
+                  name: marked_at
+                  valueDate: CURRENT_TIMESTAMP
+              - column:
+                  name: created_at
+                  valueDate: CURRENT_TIMESTAMP
+              - column:
+                  name: is_deleted
+                  valueBoolean: false
+
+        # Make attendance columns NOT NULL after updating data
+        - addNotNullConstraint:
+            tableName: attendances
+            columnName: timetable_id
+
+        - addNotNullConstraint:
+            tableName: attendances
+            columnName: marked_at
+
+        - addNotNullConstraint:
+            tableName: attendances
+            columnName: created_at
+
+        - addNotNullConstraint:
+            tableName: attendances
+            columnName: is_deleted
+
+        - update:
+            tableName: schedules
+            columns:
+              - column:
+                  name: is_active
+                  valueBoolean: true
+              - column:
+                  name: created_at
+                  valueDate: CURRENT_TIMESTAMP
+              - column:
+                  name: is_deleted
+                  valueBoolean: false
+
+        # Make columns NOT NULL after updating data
+        - addNotNullConstraint:
+            tableName: schedules
+            columnName: is_active
+
+        - addNotNullConstraint:
+            tableName: schedules
+            columnName: created_at
+
+        - addNotNullConstraint:
+            tableName: schedules
+            columnName: is_deleted
+
+        # Create indexes for better performance
+        - createIndex:
+            tableName: attendances
+            indexName: idx_attendance_student_date
+            columns:
+              - column:
+                  name: student_id
+              - column:
+                  name: attendance_date
+
+        - createIndex:
+            tableName: attendances
+            indexName: idx_attendance_class_date
+            columns:
+              - column:
+                  name: class_id
+              - column:
+                  name: attendance_date
+
+        - createIndex:
+            tableName: attendances
+            indexName: idx_attendance_timetable_date
+            columns:
+              - column:
+                  name: timetable_id
+              - column:
+                  name: attendance_date
+
+        - createIndex:
+            tableName: attendances
+            indexName: idx_attendance_teacher_date
+            columns:
+              - column:
+                  name: teacher_id
+              - column:
+                  name: marked_at
+
+        - createIndex:
+            tableName: attendances
+            indexName: idx_attendance_status_date
+            columns:
+              - column:
+                  name: status
+              - column:
+                  name: attendance_date
+
+        - createIndex:
+            tableName: schedules
+            indexName: idx_schedule_class_day
+            columns:
+              - column:
+                  name: class_id
+              - column:
+                  name: day_of_week
+
+        - createIndex:
+            tableName: schedules
+            indexName: idx_schedule_teacher_day
+            columns:
+              - column:
+                  name: teacher_id
+              - column:
+                  name: day_of_week

@@ -57,7 +57,7 @@ public class TimeTableServiceImpl implements TimeTableService {
     	timeTable.setDayOfWeek(request.getDayOfWeek());
     	timeTable.setSubject(subject);
     	timeTable.setTeacher(teacher);
-    	timeTable.setRoom(request.getRoom());
+    	classEntity.getRoomNumber();
     	timeTable.setStartTime(request.getStartTime());
     	timeTable.setEndTime(request.getEndTime());
         return timeTableMapper.toResponseDTO(timeTableRepository.save(timeTable));
@@ -141,6 +141,17 @@ public class TimeTableServiceImpl implements TimeTableService {
         filter.setTimeRange(timeRange);
         return findSchedulesByFilter(filter);
     }
+
+	@Override
+	public List<TimeTableResponseDTO> getTeacherSchedule(Long teacherId) {
+		return timeTableMapper.toResponseDTOs(timeTableRepository.findByTeacherTeacherId(teacherId));
+	}
+
+	@Override
+	public List<TimeTableResponseDTO> getStudentSchedule(Long studentId) {
+		return timeTableMapper.toResponseDTOs(timeTableRepository.findByClassEntityClassId(studentId));
+	}
+
     
     
 //    @Override

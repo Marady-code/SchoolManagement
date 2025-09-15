@@ -18,6 +18,14 @@ select * from teachers_subjects
 
 select * from schedules
 
+select * from classes_time_tables
+
+select * from students_time_tables
+
+select * from subjects_time_tables
+
+select * from teachers_time_tables
+
 ALter table students drop column class_id
 
 select * from databasechangelog
