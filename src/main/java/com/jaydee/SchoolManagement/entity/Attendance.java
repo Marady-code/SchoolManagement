@@ -1,12 +1,11 @@
 package com.jaydee.SchoolManagement.entity;
 
-import java.time.LocalDateTime;
+import java.time.LocalDate;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
-import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -24,8 +23,8 @@ public class Attendance {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long attendanceId;
 
-    @Column(name = "attendance_date", nullable = false)
-    private LocalDateTime date = LocalDateTime.now();
+    @Column(name = "attendance_date")
+    private LocalDate attendanceDate;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
@@ -33,17 +32,21 @@ public class Attendance {
 
     @Column(length = 255)
     private String remark;
+    
+    @ManyToOne
+    @JoinColumn(name = "timetable_id")
+    private TimeTable timeTable;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "student_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "student_id")
     private Student student;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "class_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "class_id")
     private ClassEntity classEntity;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "teacher_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "teacher_id")
     private Teacher recordBy;
 
 }

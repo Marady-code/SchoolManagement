@@ -9,10 +9,14 @@ import lombok.Data;
 @Data
 public class AttendanceResponseDTO {
 
+	private AttendanceStatus status;
+	private LocalDate attendanceDate;
+	private Long studentId;
 	private String studentName;
 	private String className;
-	private String teacherName;
-	private LocalDate date;
-	private AttendanceStatus status;
-	private String remark;
+	private String subjectName;
+	private Long timetableId;
+	private String remarks;
+	
+//	private String teacherName;
 }

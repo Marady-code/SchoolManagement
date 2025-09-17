@@ -37,7 +37,7 @@ public class Subject {
 	@ManyToMany(mappedBy = "subjects")
 	private List<ClassEntity> classEntities;
 	
-	@OneToMany
+	@OneToMany(mappedBy = "subject")
 	private List<TimeTable> timeTables;
 
 	private LocalDateTime createAt = LocalDateTime.now();

@@ -1,17 +1,14 @@
 package com.jaydee.SchoolManagement.dto;
 
-import java.time.LocalDateTime;
-
-import com.jaydee.SchoolManagement.entity.AttendanceStatus;
+import java.time.LocalDate;
+import java.util.List;
 
 import lombok.Data;
 
 @Data
 public class AttendanceRequestDTO {
 	
-	private Long studentId;	
-	private Long classId;
-	private LocalDateTime date = LocalDateTime.now();
-	private AttendanceStatus status;
-	private String remark;
+	private Long timetableId;
+	private LocalDate attendanceDate;
+	private List<StudentAttendanceDTO> studentAttendances;
 }

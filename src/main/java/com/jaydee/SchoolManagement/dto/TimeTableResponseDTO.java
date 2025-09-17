@@ -10,8 +10,6 @@ import lombok.Data;
 
 @Data
 public class TimeTableResponseDTO {
-
-	//private Long scheduleId;
 	
 	private DayOfWeek dayOfWeek;
 	

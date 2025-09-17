@@ -1,6 +1,7 @@
 package com.jaydee.SchoolManagement.entity;
 
 import java.time.LocalTime;
+import java.util.List;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -10,17 +11,18 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Data;
 
 @Data
 @Entity
-@Table(name = "schedules")
+@Table(name = "timetables")
 public class TimeTable {
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
-	private Long schedule_id;
+	private Long timetableId;
 	
 	@Enumerated(EnumType.STRING)
 	private DayOfWeek dayOfWeek;
@@ -41,4 +43,6 @@ public class TimeTable {
 	@JoinColumn(name = "class_id")
 	private ClassEntity classEntity;
 	
+	@OneToMany(mappedBy = "timeTable")
+	private List<Attendance> attendances;
 }

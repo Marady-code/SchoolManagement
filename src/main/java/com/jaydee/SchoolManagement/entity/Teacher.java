@@ -4,8 +4,6 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
@@ -50,7 +48,6 @@ public class Teacher {
 	private long salary;
 	
 	@OneToMany(mappedBy = "teacher")
-	@JsonIgnore
 	private List<ClassEntity> classes;
 	
 	@OneToMany(mappedBy = "recordBy")
@@ -59,7 +56,7 @@ public class Teacher {
 	@ManyToMany
 	private List<Subject> subjects;
 	
-	@OneToMany
+	@OneToMany(mappedBy = "teacher")
 	private List<TimeTable> timeTables;
  	
 	private LocalDateTime createAt = LocalDateTime.now();
