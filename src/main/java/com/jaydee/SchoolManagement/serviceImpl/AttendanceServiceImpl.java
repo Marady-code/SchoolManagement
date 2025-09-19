@@ -34,7 +34,7 @@ public class AttendanceServiceImpl implements AttendanceService {
     private final StudentRepository studentRepository;
     //private final ClassRepository classRepository;
     private final TimeTableRepository timeTableRepository;
-    private final TeacherRepository teacherRepository;
+//  private final TeacherRepository teacherRepository;
     
 	@Override
 	public List<AttendanceResponseDTO> markAttendance(AttendanceRequestDTO request) {

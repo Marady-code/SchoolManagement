@@ -1,52 +1,78 @@
 package com.jaydee.SchoolManagement.entity;
 
-import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Builder;
 import lombok.Data;
+import lombok.NoArgsConstructor;
 
 @Data
 @Entity
 @Table(name = "attendances")
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 public class Attendance {
-	
-	@Id
+    
+    @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long attendanceId;
 
-    @Column(name = "attendance_date")
-    private LocalDate attendanceDate;
-
-    @Enumerated(EnumType.STRING)
-    @Column(nullable = false)
-    private AttendanceStatus status;
+    @Column(name = "attendance_date", nullable = false)
+    private LocalDateTime attendanceDate;
 
     @Column(length = 255)
-    private String remark;
+    private String remarks;
     
-    @ManyToOne
-    @JoinColumn(name = "timetable_id")
+    @Column(nullable = false)
+    private boolean isSubmitted;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "timetable_id", nullable = false)
     private TimeTable timeTable;
 
-    @ManyToOne
-    @JoinColumn(name = "student_id")
-    private Student student;
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "teacher_id", nullable = false)
+    private Teacher recordBy;
 
-    @ManyToOne
-    @JoinColumn(name = "class_id")
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "class_id", nullable = false)
     private ClassEntity classEntity;
 
-    @ManyToOne
-    @JoinColumn(name = "teacher_id")
-    private Teacher recordBy;
+    @Builder.Default
+    @OneToMany(mappedBy = "attendance", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<AttendanceRecord> attendanceRecords = new ArrayList<>();
+
+    @Column(nullable = false)
+    private LocalDateTime createdAt;
+
+    @Column
+    private LocalDateTime updatedAt;
+
+    @PrePersist
+    protected void onCreate() {
+        createdAt = LocalDateTime.now();
+    }
+
+    @PreUpdate
+    protected void onUpdate() {
+        updatedAt = LocalDateTime.now();
+    }
+
+    // Helper method to add attendance record
+    public void addAttendanceRecord(AttendanceRecord record) {
+        attendanceRecords.add(record);
+        record.setAttendance(this);
+    }
+
+    // Helper method to remove attendance record
+    public void removeAttendanceRecord(AttendanceRecord record) {
+        attendanceRecords.remove(record);
+        record.setAttendance(null);
+    }
 
 }
