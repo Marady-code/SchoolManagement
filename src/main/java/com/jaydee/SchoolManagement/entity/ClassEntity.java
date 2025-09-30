@@ -3,6 +3,7 @@ package com.jaydee.SchoolManagement.entity;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Set;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -12,7 +13,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
-import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 import lombok.Data;
@@ -31,9 +31,7 @@ public class ClassEntity {
 
 	private String roomNumber;
 
-	private String classDay;
-
-	private String classTime;
+	private String year;
 
 	private LocalDate startDate;
 
@@ -43,18 +41,16 @@ public class ClassEntity {
 				inverseJoinColumns = @JoinColumn(name = "student_id"))
 	private List<Student> students;
 
-	@ManyToOne
-	@JoinColumn(name = "teacher_id")
-	private Teacher teacher;
-
-	@OneToMany(mappedBy = "classEntity")
-	private List<Attendance> attendances;
+	@ManyToMany(mappedBy = "teachingClasses")
+	private Set<Teacher> teachers;
 
 	@ManyToMany
-	@JoinTable(name = "class_subject", joinColumns = @JoinColumn(name = "class_id"), inverseJoinColumns = @JoinColumn(name = "subject_id"))
-	private List<Subject> subjects;
+	@JoinTable(name = "class_subject", 
+				joinColumns = @JoinColumn(name = "class_id"), 
+				inverseJoinColumns = @JoinColumn(name = "subject_id"))
+	private Set<Subject> subjects;
 
-	@OneToMany
+	@OneToMany(mappedBy = "classEntity")
 	private List<TimeTable> timeTables;
 	
 	private LocalDateTime createAt = LocalDateTime.now();

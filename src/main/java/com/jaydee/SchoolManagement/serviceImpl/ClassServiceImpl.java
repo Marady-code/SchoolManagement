@@ -76,7 +76,8 @@ public class ClassServiceImpl implements ClassService {
             .orElseThrow(() -> new ResourceNotFound("Class not found"));
         Teacher teacher = teacherRepository.findById(teacherId)
             .orElseThrow(() -> new ResourceNotFound("Teacher not found"));
-        entity.setTeacher(teacher);
+        teacher.getTeachingClasses().add(entity);
+        entity.getTeachers().add(teacher);
         ClassEntity saved = classRepository.save(entity);
         return classMapper.toResponseDTO(saved);
     }
@@ -87,7 +88,7 @@ public class ClassServiceImpl implements ClassService {
             .orElseThrow(() -> new ResourceNotFound("Class not found"));
         Student student = studentRepository.findById(studentId)
             .orElseThrow(() -> new ResourceNotFound("Student not found"));
-        if(student.getClassEntity() != null && student.getClassEntity().getClassId().equals(classId)) {
+        if(student.getStudentClass() != null && student.getStudentClass().getClassId().equals(classId)) {
         	throw new IllegalArgumentException("This Student already assigned to this class");
         }
         entity.getStudents().add(student);

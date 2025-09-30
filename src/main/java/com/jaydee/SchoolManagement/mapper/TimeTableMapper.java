@@ -17,14 +17,10 @@ import com.jaydee.SchoolManagement.entity.TimeTable;
 public interface TimeTableMapper {
 
 	@Mapping(target = "teacher.teacherId", source = "teacherId")
-	@Mapping(target = "classEntity.classId", source = "classId")
 	TimeTable toEntity(TimeTableRequestDTO requestDTO);
 	
 	//@Mapping(target = "teacherName", expression = "java(entity.getTeacher().getLastName() + \" \" + entity.getTeacher().getFirstName())")
 	@Mapping(target = "teacherName", expression = "java(timeTable.getTeacher().getLastName() + \" \" + timeTable.getTeacher().getFirstName())")
-	@Mapping(target = "room", source = "classEntity.roomNumber")
-	@Mapping(target = "subjectName", source = "subject.subjectName")
-	@Mapping(target = "className", source = "classEntity.className")
 	TimeTableResponseDTO toResponseDTO(TimeTable timeTable);
 	
 	List<TimeTableResponseDTO> toResponseDTOs(List<TimeTable> timeTables);

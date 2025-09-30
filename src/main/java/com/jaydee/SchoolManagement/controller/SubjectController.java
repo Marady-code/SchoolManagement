@@ -3,6 +3,7 @@ package com.jaydee.SchoolManagement.controller;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -67,6 +68,11 @@ public class SubjectController {
 		return ResponseEntity.ok(response);
 	}
 	
+	@DeleteMapping("/{subjectId}")
+	public ResponseEntity<?> deleteSubjectById(@PathVariable Long subjectId){
+		subjectService.delete(subjectId);
+		return ResponseEntity.noContent().build();
+	}
 	
 	
 	

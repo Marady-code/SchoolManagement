@@ -13,7 +13,6 @@ import com.jaydee.SchoolManagement.entity.Attendance;
 import com.jaydee.SchoolManagement.entity.AttendanceStatus;
 import com.jaydee.SchoolManagement.entity.ClassEntity;
 import com.jaydee.SchoolManagement.entity.Student;
-import com.jaydee.SchoolManagement.entity.Teacher;
 import com.jaydee.SchoolManagement.exception.ResourceNotFound;
 import com.jaydee.SchoolManagement.mapper.AttendanceMapper;
 import com.jaydee.SchoolManagement.repository.AttendanceRepository;
@@ -43,7 +42,7 @@ public class AttendanceServiceImpl implements AttendanceService {
     	ClassEntity classEntity = classRepository.findById(requestDTO.getClassId())
                 .orElseThrow(() -> new ResourceNotFound("Class not found"));
     	
-    	Teacher teacher = classEntity.getTeacher();
+    	//Teacher teacher = classEntity.getTeachers();
     	
     	// Prevent duplicate attendance
         boolean exists = attendanceRepository.existsByStudentStudentIdAndClassEntityClassIdAndDate(
@@ -55,8 +54,8 @@ public class AttendanceServiceImpl implements AttendanceService {
 
     	Attendance attendance = attendanceMapper.toEntity(requestDTO);
     	attendance.setStudent(student);
-    	attendance.setClassEntity(classEntity);
-    	attendance.setRecordBy(teacher);
+    	//attendance.setClassEntity(classEntity);
+    	//attendance.setRecordBy(teacher);
     	
     	Attendance saved = attendanceRepository.save(attendance);
         return attendanceMapper.toResponseDTO(saved);
@@ -68,8 +67,8 @@ public class AttendanceServiceImpl implements AttendanceService {
                 .orElseThrow(() -> new ResourceNotFound("Attendance not found"));
         attendance.setStudent(studentRepository.findById(requestDTO.getStudentId())
                 .orElseThrow(() -> new ResourceNotFound("Student not found")));
-        attendance.setClassEntity(classRepository.findById(requestDTO.getClassId())
-                .orElseThrow(() -> new ResourceNotFound("Class not found")));
+//        attendance.setClassEntity(classRepository.findById(requestDTO.getClassId())
+//                .orElseThrow(() -> new ResourceNotFound("Class not found")));
         attendance.setDate(requestDTO.getDate());
         attendance.setStatus(requestDTO.getStatus());
         attendance.setRemark(requestDTO.getRemark());
@@ -125,7 +124,7 @@ public class AttendanceServiceImpl implements AttendanceService {
     }
 
     @Override
-    public List<AttendanceResponseDTO> getAttendanceByClassNameAndDate(String className, java.time.LocalDate date) {
+    public List<AttendanceResponseDTO> getAttendanceByClassNameAndDate(String className, LocalDate date) {
         return attendanceRepository.findByClassEntityClassNameAndDate(className, date)
                 .stream()
                 .map(attendanceMapper::toResponseDTO)

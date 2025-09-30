@@ -1,7 +1,7 @@
 package com.jaydee.SchoolManagement.entity;
 
 import java.time.LocalDateTime;
-import java.util.List;
+import java.util.Set;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
@@ -26,19 +26,17 @@ public class Subject {
 	@Column(name = "subject_name")
 	private String subjectName;
 
-	private String description;
-
 	@Column(name = "subject_code")
 	private String code;
 
 	@ManyToMany(mappedBy = "subjects")
-	private List<Teacher> teachers;
+	private Set<Teacher> teachers;
 
 	@ManyToMany(mappedBy = "subjects")
-	private List<ClassEntity> classEntities;
+	private Set<ClassEntity> classes;
 	
-	@OneToMany
-	private List<TimeTable> timeTables;
+	@OneToMany(mappedBy = "subject")
+	private Set<TimeTable> timeTables;
 
 	private LocalDateTime createAt = LocalDateTime.now();
 
