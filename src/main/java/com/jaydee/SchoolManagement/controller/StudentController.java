@@ -124,26 +124,9 @@ public class StudentController {
 		return ResponseEntity.ok(studentService.findStudentsByPhoneNumber(phoneNumber));
 	}
 
-	@GetMapping("/search/place")
+	@GetMapping("/search/current_place")
 	public ResponseEntity<List<StudentResponseDTO>> findStudentsByPlace(@RequestParam String place) {
-		return ResponseEntity.ok(studentService.findStudentsByPlace(place));
+		return ResponseEntity.ok(studentService.findStudentsByCurrentPlace(place));
 	}
 
-//	@GetMapping("/search/dob-range")
-//	public ResponseEntity<List<StudentResponseDTO>> findStudentsByDateOfBirthRange(
-//			@RequestParam String dateFrom, 
-//			@RequestParam String dateTo) {
-//		LocalDate from = LocalDate.parse(dateFrom);
-//		LocalDate to = LocalDate.parse(dateTo);
-//		return ResponseEntity.ok(studentService.findStudentsByDateOfBirthRange(from, to));
-//	}
-//	
-//	@GetMapping("/search/created-range")
-//	public ResponseEntity<List<StudentResponseDTO>> findStudentsByCreationDateRange(
-//			@RequestParam String dateFrom, 
-//			@RequestParam String dateTo) {
-//		LocalDate from = LocalDate.parse(dateFrom);
-//		LocalDate to = LocalDate.parse(dateTo);
-//		return ResponseEntity.ok(studentService.findStudentsByCreationDateRange(from, to));
-//	}
 }

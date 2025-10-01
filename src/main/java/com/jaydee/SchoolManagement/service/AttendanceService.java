@@ -9,7 +9,6 @@ import com.jaydee.SchoolManagement.specification.AttendanceFilter;
 
 public interface AttendanceService {
     AttendanceResponseDTO markAttendance(AttendanceRequestDTO requestDTO);
-//    List<AttendanceResponseDTO> getAllAttendances();
     List<AttendanceResponseDTO> getAttendanceByStudentId(Long studentId);
     List<AttendanceResponseDTO> getAttendanceByClassName(String className);
     List<AttendanceResponseDTO> getAttendanceByClassNameAndDate(String className, LocalDate date);

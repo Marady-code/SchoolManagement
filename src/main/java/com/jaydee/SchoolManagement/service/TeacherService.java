@@ -1,5 +1,6 @@
 package com.jaydee.SchoolManagement.service;
 
+import org.springframework.data.domain.Pageable;
 import java.time.LocalDate;
 import java.util.List;
 
@@ -7,12 +8,13 @@ import com.jaydee.SchoolManagement.dto.TeacherRequestDTO;
 import com.jaydee.SchoolManagement.dto.TeacherResponseDTO;
 import com.jaydee.SchoolManagement.entity.GenderEnum;
 import com.jaydee.SchoolManagement.specification.TeacherFilter;
+import com.jaydee.SchoolManagement.util.PageResponse;
 
 public interface TeacherService {
 	
 	TeacherResponseDTO create(TeacherRequestDTO requestDTO);
 	TeacherResponseDTO getById(Long teacherId);
-	List<TeacherResponseDTO> getAll();
+	PageResponse<TeacherResponseDTO> getAllTeachers(Pageable pageable);
 	TeacherResponseDTO updateTeacher(Long teachId, TeacherRequestDTO dto);
 	void deleteTeacher(Long teacherId);
 	

@@ -54,16 +54,11 @@ public class ClassServiceImpl implements ClassService {
 
     @Override
     public ClassResponseDTO updateClass(Long classId, ClassRequestDTO dto) {
-        ClassEntity entity = classRepository.findById(classId)
+        ClassEntity classes = classRepository.findById(classId)
             .orElseThrow(() -> new ResourceNotFound("Class not found"));
-        entity.setClassName(dto.getClassName());
-        entity.setRoomNumber(dto.getRoomNumber());
-        entity.setClassDay(dto.getClassDay());
-        entity.setClassTime(dto.getClassTime());
-        entity.setStartDate(dto.getStartDate());
-        // Do not set teacher or students here
-        ClassEntity saved = classRepository.save(entity);
-        return classMapper.toResponseDTO(saved);
+        classMapper.updateClassFromDto(dto, classes);
+        ClassEntity updated = classRepository.save(classes);
+        return classMapper.toResponseDTO(updated);
     }
 
     @Override
@@ -199,11 +194,4 @@ public class ClassServiceImpl implements ClassService {
 		return findClassesByFilter(filter);
 	}
 
-	@Override
-	public List<ClassResponseDTO> findClassesByCreationDateRange(LocalDate dateFrom, LocalDate dateTo) {
-		ClassFilter filter = new ClassFilter();
-		filter.setCreatedFrom(dateFrom);
-		filter.setCreatedTo(dateTo);
-		return findClassesByFilter(filter);
-	}
 } 

@@ -13,30 +13,19 @@ import com.jaydee.SchoolManagement.util.PageResponse;
 public interface StudentService {
 
 	StudentResponseDTO create(StudentRequestDTO dto);
-
 	StudentResponseDTO getById(Long studentId);
-
-	// List<StudentResponseDTO> getAll(Pageable pageable);
 	StudentResponseDTO updateStudent(Long studentId, StudentRequestDTO dto);
-
 	void deleteStudent(Long studentId);
-
 	PageResponse<StudentResponseDTO> getAllStudents(Pageable pageable);
 
 	// New methods using JPA Specifications
 	List<StudentResponseDTO> findStudentsByFilter(StudentFilter filter);
-
 	List<StudentResponseDTO> findStudentsByName(String name);
-
 	List<StudentResponseDTO> findStudentsByFullName(String fullName);
-
 	List<StudentResponseDTO> findStudentsByGender(GenderEnum gender);
-
 	List<StudentResponseDTO> findStudentsByClass(String className);
-
 	List<StudentResponseDTO> findStudentsByPhoneNumber(String phoneNumber);
-
-	List<StudentResponseDTO> findStudentsByPlace(String place);
+	List<StudentResponseDTO> findStudentsByCurrentPlace(String place);
 
 //	List<StudentResponseDTO> findStudentsByTeacher(String teacherName);
 //	List<StudentResponseDTO> findStudentsByAgeRange(Integer ageFrom, Integer ageTo);

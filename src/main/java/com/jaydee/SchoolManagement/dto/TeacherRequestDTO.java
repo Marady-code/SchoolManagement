@@ -27,5 +27,4 @@ public class TeacherRequestDTO {
 	
 	private LocalDate joining_date;
 	
-	private long salary;
 }

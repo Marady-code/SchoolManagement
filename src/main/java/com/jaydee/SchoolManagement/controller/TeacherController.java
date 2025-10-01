@@ -3,6 +3,8 @@ package com.jaydee.SchoolManagement.controller;
 import java.time.LocalDate;
 import java.util.List;
 
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -20,6 +22,7 @@ import com.jaydee.SchoolManagement.dto.TeacherResponseDTO;
 import com.jaydee.SchoolManagement.entity.GenderEnum;
 import com.jaydee.SchoolManagement.service.TeacherService;
 import com.jaydee.SchoolManagement.specification.TeacherFilter;
+import com.jaydee.SchoolManagement.util.PageResponse;
 
 import lombok.RequiredArgsConstructor;
 
@@ -44,8 +47,15 @@ public class TeacherController {
 	}
 	
 	@GetMapping
-	public ResponseEntity<?> getAllTeacher(){
-		List<TeacherResponseDTO> response = teacherService.getAll();
+	public ResponseEntity<PageResponse<TeacherResponseDTO>> getAllTeacher(@RequestParam(defaultValue = "0") int page,
+			@RequestParam(defaultValue = "10") int size, @RequestParam(defaultValue = "teacherId") String sortBy,
+			@RequestParam(defaultValue = "asc") String sortDir) {
+
+		Sort sort = sortDir.equalsIgnoreCase(Sort.Direction.ASC.name()) ? Sort.by(sortBy).ascending()
+				: Sort.by(sortBy).descending();
+
+		PageRequest pageRequest = PageRequest.of(page, size, sort);
+		PageResponse<TeacherResponseDTO> response = teacherService.getAllTeachers(pageRequest);
 		return ResponseEntity.ok(response);
 	}
 	
@@ -122,11 +132,7 @@ public class TeacherController {
 	public ResponseEntity<List<TeacherResponseDTO>> findTeachersByClass(@RequestParam String className) {
 		return ResponseEntity.ok(teacherService.findTeachersByClass(className));
 	}
-	
-//	@GetMapping("/search/student")
-//	public ResponseEntity<List<TeacherResponseDTO>> findTeachersByStudent(@RequestParam String studentName) {
-//		return ResponseEntity.ok(teacherService.findTeachersByStudent(studentName));
-//	}
+
 //	
 //	@GetMapping("/active")
 //	public ResponseEntity<List<TeacherResponseDTO>> findActiveTeachers() {

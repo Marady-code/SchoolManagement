@@ -30,5 +30,4 @@ public interface ClassService {
     List<ClassResponseDTO> findClassesByStudent(String studentName);
     List<ClassResponseDTO> findClassesByStudentId(Long studentId);
     List<ClassResponseDTO> findActiveClasses();
-    List<ClassResponseDTO> findClassesByCreationDateRange(LocalDate dateFrom, LocalDate dateTo);
 } 

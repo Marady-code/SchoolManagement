@@ -41,14 +41,6 @@ public class StudentServiceImpl implements StudentService{
 				.orElseThrow(() -> new ResourceNotFound("Student", studentId));
 		return studentMapper.toResponseDTO(student);
 	}
-
-//	@Override
-//	public List<StudentResponseDTO> getAll() {
-//		return studentRepository.findAll()
-//				.stream()
-//				.map(studentMapper::toResponseDTO)
-//				.collect(Collectors.toList());
-//	}
 	
 	@Override
 	public PageResponse<StudentResponseDTO> getAllStudents(Pageable pageable) {
@@ -57,31 +49,19 @@ public class StudentServiceImpl implements StudentService{
 		return PageResponse.of(response);
 	}
 
-
-
 	@Override
 	public StudentResponseDTO updateStudent(Long studentId, StudentRequestDTO dto) {
-		Student existing = studentRepository.findById(studentId)
+		Student student = studentRepository.findById(studentId)
 				.orElseThrow(() -> new ResourceNotFound("Student", studentId));
-				existing.setFirstName(dto.getFirstName());
-				existing.setLastName(dto.getLastName());
-				existing.setGender(dto.getGender());
-				existing.setPhone_number(dto.getPhone_number());
-				existing.setDate_of_birth(dto.getDate_of_birth());
-				existing.setPlace_of_birth(dto.getPlace_of_birth());
-				existing.setCurrent_place(dto.getCurrent_place());
-				existing.setEmergencyPhone(dto.getEmergencyPhone());
-				
-		Student updated = studentRepository.save(existing);
+		studentMapper.updateStudentFromDto(dto, student);
+		Student updated = studentRepository.save(student);
 		return studentMapper.toResponseDTO(updated);
-
 	}
 
 	@Override
 	public void deleteStudent(Long studentId) {
 		Student student = studentRepository.findById(studentId)
 				.orElseThrow(() -> new ResourceNotFound("Student", studentId));
-		
 		studentRepository.delete(student);
 	}
 
@@ -131,13 +111,6 @@ public class StudentServiceImpl implements StudentService{
 		return findStudentsByFilter(filter);
 	}
 
-//	@Override
-//	public List<StudentResponseDTO> findStudentsByTeacher(String teacherName) {
-//		StudentFilter filter = new StudentFilter();
-//		filter.setTeacherId(null); // This would need to be implemented differently
-//		return findStudentsByFilter(filter);
-//	}
-
 	@Override
 	public List<StudentResponseDTO> findStudentsByPhoneNumber(String phoneNumber) {
 		StudentFilter filter = new StudentFilter();
@@ -146,26 +119,11 @@ public class StudentServiceImpl implements StudentService{
 	}
 
 	@Override
-	public List<StudentResponseDTO> findStudentsByPlace(String place) {
+	public List<StudentResponseDTO> findStudentsByCurrentPlace(String place) {
 		StudentFilter filter = new StudentFilter();
 		filter.setCurrentPlace(place);
 		return findStudentsByFilter(filter);
 	}
 
 
-//	@Override
-//	public List<StudentResponseDTO> findStudentsByDateOfBirthRange(LocalDate dateFrom, LocalDate dateTo) {
-//		StudentFilter filter = new StudentFilter();
-//		filter.setDateOfBirthFrom(dateFrom);
-//		filter.setDateOfBirthTo(dateTo);
-//		return findStudentsByFilter(filter);
-//	}
-//
-//	@Override
-//	public List<StudentResponseDTO> findStudentsByCreationDateRange(LocalDate dateFrom, LocalDate dateTo) {
-//		StudentFilter filter = new StudentFilter();
-//		filter.setCreatedFrom(dateFrom);
-//		filter.setCreatedTo(dateTo);
-//		return findStudentsByFilter(filter);
-//	}
 }

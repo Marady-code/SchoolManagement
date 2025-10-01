@@ -7,6 +7,7 @@ import java.util.List;
 import java.util.Set;
 
 import jakarta.persistence.Column;
+import jakarta.persistence.DiscriminatorValue;
 import jakarta.persistence.Entity;
 import jakarta.persistence.EnumType;
 import jakarta.persistence.Enumerated;
@@ -22,16 +23,16 @@ import lombok.Data;
 @Data
 @Entity
 @Table(name = "students")
-public class Student {
+@DiscriminatorValue("STUDENT")
+public class Student extends User{
 	
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "student_id")
 	private Long studentId;
 	
-	private String firstName;
-	
-	private String lastName;
+	@Column(name = "profile_photo_path")
+	private String profilePhoto;
 	
 	@Enumerated(EnumType.STRING)
 	private GenderEnum gender;
@@ -47,10 +48,6 @@ public class Student {
 	
 	@Size(min = 9, max = 10, message = "phone number must be between from 9 to 10 numbers")
 	private String emergencyPhone;
-	
-//	@ManyToOne
-//	@JoinColumn(name = "class_id")
-//	private ClassEntity classEntity;
 	
 	@ManyToMany(mappedBy = "students")
 	private Set<ClassEntity> classes = new HashSet<>();

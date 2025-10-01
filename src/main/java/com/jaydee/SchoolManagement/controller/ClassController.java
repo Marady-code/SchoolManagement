@@ -130,12 +130,4 @@ public class ClassController {
         return ResponseEntity.ok(classService.findActiveClasses());
     }
     
-    @GetMapping("/search/created-range")
-    public ResponseEntity<List<ClassResponseDTO>> findClassesByCreationDateRange(
-            @RequestParam String dateFrom, 
-            @RequestParam String dateTo) {
-        LocalDate from = LocalDate.parse(dateFrom);
-        LocalDate to = LocalDate.parse(dateTo);
-        return ResponseEntity.ok(classService.findClassesByCreationDateRange(from, to));
-    }
 } 

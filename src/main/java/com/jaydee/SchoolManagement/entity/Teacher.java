@@ -46,9 +46,7 @@ public class Teacher {
 	private String qualification;
 	
 	private LocalDate joining_date;
-	
-	private long salary;
-	
+		
 	@OneToMany(mappedBy = "teacher")
 	@JsonIgnore
 	private List<ClassEntity> classes;
@@ -56,7 +54,7 @@ public class Teacher {
 	@OneToMany(mappedBy = "recordBy")
 	private List<Attendance> recordedAttendances;
 	
-	@ManyToMany
+	@ManyToMany(mappedBy = "teachers")
 	private List<Subject> subjects;
 	
 	private LocalDateTime createAt = LocalDateTime.now();

@@ -11,10 +11,6 @@ public class TeacherResponseDTO {
 	
 	private String fullName;
 	
-//	private String firstName;
-//	
-//	private String lastName;
-	
 	private GenderEnum gender;
 	
 	private String phone_number;

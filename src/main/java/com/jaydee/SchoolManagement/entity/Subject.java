@@ -8,6 +8,8 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.Table;
 import lombok.Data;
@@ -30,7 +32,11 @@ public class Subject {
 	@Column(name = "subject_code")
 	private String code;
 
-	@ManyToMany(mappedBy = "subjects")
+	@ManyToMany
+	@JoinTable(
+			name = "subject_teachers",
+			joinColumns = @JoinColumn(name = "subject_id"),
+			inverseJoinColumns = @JoinColumn(name = "teacher_id"))
 	private List<Teacher> teachers;
 
 	@ManyToMany(mappedBy = "subjects")

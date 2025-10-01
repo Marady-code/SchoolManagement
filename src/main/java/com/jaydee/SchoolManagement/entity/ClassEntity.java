@@ -45,9 +45,6 @@ public class ClassEntity {
     )
     private List<Student> students;
 	
-//	@ManyToMany(mappedBy = "classes")
-//	private Set<Student> students = new HashSet<>();
-	
 	@ManyToOne
 	@JoinColumn(name = "teacher_id")
 	private Teacher teacher;
